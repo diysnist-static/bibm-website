@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="xdocs-url-prefix" content="{{PAGE_URL_PREFIX}}">
+</head>
+<body>
+
+<script>
+  const searchData = JSON.parse("[{\"title\":\"Документація БібМ 0.0.1\",\"content\":\"# Вступ\\n\\nМавка є простою, зручною та динамічною мовою програмування на основі [дієкоду](./дієкод.html), української мови та моєї свідомості.\\n\\nМавка є скриптовою мовою. Це дозволяє легко виконувати код всюди, де доступний її виконувач.\\n\\nМавка дозволяє не перейматись виділенням і звільненням памʼяті, адже непотрібні предмети знищуються автоматично.\\n\\nЗнаком Мавки є забарвлена українськими кольорами Дія.\\n\\nМавка присвячується Лесі Українці.\\n\\nЯ вірю, що кожен українець має мати можливість користуватись звичними йому інструментами в щоденному житті.\\n\",\"path\":\"index.html\"}]");
+
+  window.addEventListener("message", (event) => {
+    const eventData = event.data;
+    const eventId = eventData.id;
+    const eventType = eventData.type;
+    if (eventType === "search") {
+      const query = eventData.query;
+      const results = searchData.filter((item) => {
+        return item.title.toLowerCase().includes(query.toLowerCase());
+      });
+      window.parent.postMessage(
+        {
+          id: eventId,
+          result: results
+        },
+        "*"
+      );
+    }
+  });
+</script>
+</body>
+</html>
